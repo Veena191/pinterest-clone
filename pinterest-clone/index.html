@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinterest — Find ideas you'll love</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== LANDING PAGE ===================== -->
+<div id="landing-page">
+  <nav class="landing-nav">
+    <a class="landing-logo" href="#" onclick="backToLanding(); return false;">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      Pinterest
+    </a>
+    <ul class="landing-nav-links">
+      <li><a href="#" onclick="showLandingSection('about-landing'); return false;">About</a></li>
+      <li><a href="#" onclick="showLandingSection('business-landing'); return false;">Businesses</a></li>
+      <li><a href="#" onclick="showLandingSection('create-landing'); return false;">Create</a></li>
+      <li><a href="#" onclick="showLandingSection('news-landing'); return false;">News</a></li>
+    </ul>
+    <div class="landing-nav-actions">
+      <button class="btn-red" onclick="openLogin()">Log in</button>
+      <button class="btn-outline" onclick="openSignup()">Sign up</button>
+    </div>
+  </nav>
+
+  <section class="landing-hero">
+    <div class="hero-text">
+      <h1>
+        <span id="hero-prefix" class="hero-text-slide" style="transition: opacity .3s;">Find ideas for</span><br>
+        <span id="hero-highlight" class="hero-text-slide" style="color: var(--red); transition: opacity .3s;">cozy home decor</span>
+      </h1>
+      <p>Discover billions of ideas to try with a free Pinterest account.</p>
+      <div class="hero-actions">
+        <button class="btn-red" onclick="openSignup()" style="font-size:16px; padding:14px 32px;">Get started</button>
+        <button class="btn-gray" onclick="openLogin()" style="font-size:16px; padding:14px 32px;">Log in</button>
+      </div>
+      <div class="slide-dots" id="slide-dots">
+        <div class="slide-dot active" onclick="slideIdx=0;updateSlide()"></div>
+        <div class="slide-dot" onclick="slideIdx=1;updateSlide()"></div>
+        <div class="slide-dot" onclick="slideIdx=2;updateSlide()"></div>
+        <div class="slide-dot" onclick="slideIdx=3;updateSlide()"></div>
+        <div class="slide-dot" onclick="slideIdx=4;updateSlide()"></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="pin-badge">📌</div>
+      <div class="hero-pin hero-pin-1">
+        <img src="https://picsum.photos/seed/hero1/300/400" alt="Pin">
+      </div>
+      <div class="hero-pin hero-pin-2">
+        <img src="https://picsum.photos/seed/hero2/280/360" alt="Pin">
+      </div>
+      <div class="hero-pin hero-pin-3">
+        <img src="https://picsum.photos/seed/hero3/260/320" alt="Pin">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== LANDING INFO PAGES ===================== -->
+
+<!-- About -->
+<div id="about-landing" class="landing-page-section" style="display:none;">
+  <nav class="landing-nav">
+    <a class="landing-logo" href="#" onclick="backToLanding(); return false;">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      Pinterest
+    </a>
+    <ul class="landing-nav-links">
+      <li><a href="#" onclick="showLandingSection('about-landing'); return false;">About</a></li>
+      <li><a href="#" onclick="showLandingSection('business-landing'); return false;">Businesses</a></li>
+      <li><a href="#" onclick="showLandingSection('create-landing'); return false;">Create</a></li>
+      <li><a href="#" onclick="showLandingSection('news-landing'); return false;">News</a></li>
+    </ul>
+    <div class="landing-nav-actions">
+      <button class="btn-red" onclick="openLogin()">Log in</button>
+      <button class="btn-outline" onclick="openSignup()">Sign up</button>
+    </div>
+  </nav>
+  <div class="landing-info-hero">
+    <h1>About <span>Pinterest</span></h1>
+    <p>Pinterest is the world's catalog of ideas — a place where people discover things they love and want to try.</p>
+  </div>
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-card-icon">🌍</div>
+      <h3>Global Reach</h3>
+      <p>Over 450 million people around the world use Pinterest every month to find and save inspiring ideas.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">💡</div>
+      <h3>Positive Discovery</h3>
+      <p>Pinterest is built on positivity — we help people find ideas that make them feel good and inspire action.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🚀</div>
+      <h3>Our Mission</h3>
+      <p>Bring everyone the inspiration to create a life they love, one pin at a time.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Businesses -->
+<div id="business-landing" class="landing-page-section" style="display:none;">
+  <nav class="landing-nav">
+    <a class="landing-logo" href="#" onclick="backToLanding(); return false;">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      Pinterest
+    </a>
+    <ul class="landing-nav-links">
+      <li><a href="#" onclick="showLandingSection('about-landing'); return false;">About</a></li>
+      <li><a href="#" onclick="showLandingSection('business-landing'); return false;">Businesses</a></li>
+      <li><a href="#" onclick="showLandingSection('create-landing'); return false;">Create</a></li>
+      <li><a href="#" onclick="showLandingSection('news-landing'); return false;">News</a></li>
+    </ul>
+    <div class="landing-nav-actions">
+      <button class="btn-red" onclick="openLogin()">Log in</button>
+      <button class="btn-outline" onclick="openSignup()">Sign up</button>
+    </div>
+  </nav>
+  <div class="landing-info-hero">
+    <h1>Grow your <span>Business</span></h1>
+    <p>Pinterest is where people discover what to buy next. Reach over 450M monthly active users who are ready to act.</p>
+  </div>
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-card-icon">📈</div>
+      <h3>Advertising</h3>
+      <p>Promote your products with Pinterest Ads and reach people at the right moment in their journey.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🛍️</div>
+      <h3>Shopping</h3>
+      <p>Connect your catalog and let shoppers discover and buy your products directly on Pinterest.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">📊</div>
+      <h3>Analytics</h3>
+      <p>Track your content performance with detailed analytics and understand what resonates with your audience.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Create -->
+<div id="create-landing" class="landing-page-section" style="display:none;">
+  <nav class="landing-nav">
+    <a class="landing-logo" href="#" onclick="backToLanding(); return false;">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      Pinterest
+    </a>
+    <ul class="landing-nav-links">
+      <li><a href="#" onclick="showLandingSection('about-landing'); return false;">About</a></li>
+      <li><a href="#" onclick="showLandingSection('business-landing'); return false;">Businesses</a></li>
+      <li><a href="#" onclick="showLandingSection('create-landing'); return false;">Create</a></li>
+      <li><a href="#" onclick="showLandingSection('news-landing'); return false;">News</a></li>
+    </ul>
+    <div class="landing-nav-actions">
+      <button class="btn-red" onclick="openLogin()">Log in</button>
+      <button class="btn-outline" onclick="openSignup()">Sign up</button>
+    </div>
+  </nav>
+  <div class="landing-info-hero">
+    <h1>Start <span>Creating</span></h1>
+    <p>Share your ideas with the world. Pin photos, videos, and links to curated boards that inspire others.</p>
+  </div>
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-card-icon">📌</div>
+      <h3>Pins</h3>
+      <p>Save images, videos, and links from across the web, or upload your own content to share your ideas.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🗂️</div>
+      <h3>Boards</h3>
+      <p>Organize your pins into beautiful boards by theme, project, or anything you love.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">✂️</div>
+      <h3>Collages</h3>
+      <p>Mix and match ideas to build your vision and create something entirely new and unique.</p>
+    </div>
+  </div>
+</div>
+
+<!-- News -->
+<div id="news-landing" class="landing-page-section" style="display:none;">
+  <nav class="landing-nav">
+    <a class="landing-logo" href="#" onclick="backToLanding(); return false;">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      Pinterest
+    </a>
+    <ul class="landing-nav-links">
+      <li><a href="#" onclick="showLandingSection('about-landing'); return false;">About</a></li>
+      <li><a href="#" onclick="showLandingSection('business-landing'); return false;">Businesses</a></li>
+      <li><a href="#" onclick="showLandingSection('create-landing'); return false;">Create</a></li>
+      <li><a href="#" onclick="showLandingSection('news-landing'); return false;">News</a></li>
+    </ul>
+    <div class="landing-nav-actions">
+      <button class="btn-red" onclick="openLogin()">Log in</button>
+      <button class="btn-outline" onclick="openSignup()">Sign up</button>
+    </div>
+  </nav>
+  <div class="landing-info-hero">
+    <h1>Pinterest <span>Newsroom</span></h1>
+    <p>The latest news, announcements, and updates from Pinterest.</p>
+  </div>
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-card-icon">🗞️</div>
+      <h3>Product Updates</h3>
+      <p>Stay up to date with the latest Pinterest features, tools, and product improvements rolling out to users worldwide.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🤝</div>
+      <h3>Partnerships</h3>
+      <p>Learn about our latest brand collaborations, integrations, and partnerships that enhance the Pinterest experience.</p>
+    </div>
+    <div class="info-card">
+      <div class="info-card-icon">🌱</div>
+      <h3>Trends Report</h3>
+      <p>Explore our latest Pinterest Predicts trend report — what people are pinning and planning for the year ahead.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== LOGIN MODAL ===================== -->
+<div class="modal-overlay" id="login-modal">
+  <div class="modal-box" style="max-width: 920px; display: flex; gap: 0; padding: 0; overflow: hidden;">
+    <!-- Left: Form -->
+    <div style="flex:1; padding: 48px 40px;">
+      <button class="modal-close" onclick="closeLogin()">✕</button>
+      <div class="modal-title">Welcome to Pinterest</div>
+      <form onsubmit="handleLogin(event)" style="margin-top: 24px;">
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="login-email" placeholder="Email" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-wrapper">
+            <input type="password" class="form-input" id="login-pass" placeholder="Password" required>
+            <button type="button" class="toggle-pw" onclick="togglePassword('login-pass')">👁</button>
+          </div>
+        </div>
+        <a href="#" class="forgot-link">Forgot your password?</a>
+        <button type="submit" class="btn-red w-100" style="width:100%; margin-bottom: 12px;">Log in</button>
+        <button type="button" class="google-btn" onclick="handleGoogleLogin()">
+          <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 0 0 2.38-5.88c0-.57-.05-.66-.15-1.18z"/><path fill="#34A853" d="M8.98 17c2.16 0 3.97-.72 5.3-1.94l-2.6-2a4.8 4.8 0 0 1-7.18-2.54H1.83v2.07A8 8 0 0 0 8.98 17z"/><path fill="#FBBC05" d="M4.5 10.52a4.8 4.8 0 0 1 0-3.04V5.41H1.83a8 8 0 0 0 0 7.18l2.67-2.07z"/><path fill="#EA4335" d="M8.98 4.18c1.17 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 0 0 1.83 5.4L4.5 7.49a4.77 4.77 0 0 1 4.48-3.3z"/></svg>
+          Continue with Google
+        </button>
+        <p style="text-align:center;font-size:13px;color:var(--gray);margin-top:16px;">Facebook login is no longer available. <a href="#" style="color:var(--black);font-weight:600;">Update login method</a></p>
+        <p class="modal-footer-text">Not on Pinterest yet? <a href="#" onclick="closeLogin(); openSignup(); return false;">Sign up</a></p>
+        <p class="modal-footer-text">Are you a business? <a href="#">Get started here!</a></p>
+        <p style="font-size:11px;color:var(--gray);text-align:center;margin-top:12px;line-height:1.5;">
+          By continuing, you agree to Pinterest's <a href="#" style="color:var(--black);">Terms of Service</a> and acknowledge you've read our <a href="#" style="color:var(--black);">Privacy Policy</a>. <a href="#" style="color:var(--black);">Notice at collection</a>.
+        </p>
+      </form>
+    </div>
+    <!-- Right: QR Code -->
+    <div style="width: 340px; background: #f8f7f5; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px;">
+      <div style="background: white; border-radius: 20px; padding: 24px; text-align: center;">
+        <div style="font-size: 80px; margin-bottom: 16px; background: #111; border-radius: 12px; padding: 16px; display: inline-block; color: white;">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="white">
+            <rect x="5" y="5" width="30" height="30" rx="3" fill="none" stroke="white" stroke-width="3"/>
+            <rect x="12" y="12" width="16" height="16" fill="white"/>
+            <rect x="45" y="5" width="30" height="30" rx="3" fill="none" stroke="white" stroke-width="3"/>
+            <rect x="52" y="12" width="16" height="16" fill="white"/>
+            <rect x="5" y="45" width="30" height="30" rx="3" fill="none" stroke="white" stroke-width="3"/>
+            <rect x="12" y="52" width="16" height="16" fill="white"/>
+            <rect x="45" y="45" width="8" height="8" fill="white"/>
+            <rect x="57" y="45" width="8" height="8" fill="white"/>
+            <rect x="45" y="57" width="8" height="8" fill="white"/>
+            <rect x="57" y="57" width="8" height="8" fill="white"/>
+            <rect x="69" y="45" width="6" height="6" fill="white"/>
+            <rect x="45" y="69" width="6" height="6" fill="white"/>
+            <rect x="63" y="69" width="12" height="6" fill="white"/>
+          </svg>
+        </div>
+        <h3 style="font-family: var(--font-display); font-size: 20px; font-weight: 700; margin-bottom: 8px;">Log in instantly</h3>
+        <p style="font-size: 14px; color: var(--gray); line-height: 1.5;">Scan QR code with your phone and confirm login in the Pinterest app</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== SIGNUP MODAL ===================== -->
+<div class="modal-overlay" id="signup-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeSignup()">✕</button>
+    <div class="modal-title" style="font-size:24px;">Create your account</div>
+    <form onsubmit="handleSignup(event)" style="margin-top:24px;">
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="signup-email" placeholder="Email" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrapper">
+          <input type="password" class="form-input" id="signup-pass" placeholder="Create a password" required>
+          <button type="button" class="toggle-pw" onclick="togglePassword('signup-pass')">👁</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Age</label>
+        <input type="number" class="form-input" placeholder="Age" min="13" max="120">
+      </div>
+      <button type="submit" class="btn-red" style="width:100%; margin-bottom:12px;">Continue</button>
+      <div class="divider">OR</div>
+      <button type="button" class="google-btn" onclick="handleGoogleSignup()">
+        <svg width="18" height="18" viewBox="0 0 18 18"><path fill="#4285F4" d="M16.51 8H8.98v3h4.3c-.18 1-.74 1.48-1.6 2.04v2.01h2.6a7.8 7.8 0 0 0 2.38-5.88c0-.57-.05-.66-.15-1.18z"/><path fill="#34A853" d="M8.98 17c2.16 0 3.97-.72 5.3-1.94l-2.6-2a4.8 4.8 0 0 1-7.18-2.54H1.83v2.07A8 8 0 0 0 8.98 17z"/><path fill="#FBBC05" d="M4.5 10.52a4.8 4.8 0 0 1 0-3.04V5.41H1.83a8 8 0 0 0 0 7.18l2.67-2.07z"/><path fill="#EA4335" d="M8.98 4.18c1.17 0 2.23.4 3.06 1.2l2.3-2.3A8 8 0 0 0 1.83 5.4L4.5 7.49a4.77 4.77 0 0 1 4.48-3.3z"/></svg>
+        Continue with Google
+      </button>
+      <p class="modal-footer-text" style="margin-top:16px;">Already a member? <a href="#" onclick="closeSignup(); openLogin(); return false;">Log in</a></p>
+      <p class="modal-footer-text">Are you a business? <a href="#">Get started here!</a></p>
+      <p style="font-size:11px;color:var(--gray);text-align:center;margin-top:12px;line-height:1.5;">
+        By continuing, you agree to Pinterest's <a href="#" style="color:var(--black);">Terms of Service</a> and acknowledge you've read our <a href="#" style="color:var(--black);">Privacy Policy</a>. <a href="#" style="color:var(--black);">Notice at collection</a>.
+      </p>
+    </form>
+  </div>
+</div>
+
+
+<!-- ===================== ONBOARDING MODAL ===================== -->
+<div class="modal-overlay" id="onboarding-modal">
+  <div class="modal-box">
+    <!-- Progress bars -->
+    <div class="onboarding-progress">
+      <div class="progress-bar active"></div>
+      <div class="progress-bar"></div>
+      <div class="progress-bar"></div>
+      <div class="progress-bar"></div>
+      <div class="progress-bar"></div>
+    </div>
+
+    <!-- Step 1: Date of Birth -->
+    <div id="ob-dob">
+      <div class="onboarding-emoji">🎂</div>
+      <div class="onboarding-title">Enter your birthdate</div>
+      <div class="onboarding-subtitle">To help keep Pinterest safe, we now require your birthdate. Your birthdate also helps us provide more personalized recommendations. We won't share this information without your permission.</div>
+      <div class="form-group">
+        <input type="date" class="form-input" id="dob-input" placeholder="dd-mm-yyyy">
+      </div>
+      <p style="font-size:13px;color:var(--gray);text-align:center;margin-bottom:20px;">Use your own birthday, even if this a business account</p>
+      <button class="btn-gray" style="width:100%;font-size:16px;" onclick="if(document.getElementById('dob-input').value){nextOnboarding()}else{alert('Please enter your birthdate.')}">Create account</button>
+      <p style="font-size:11px;color:var(--gray);text-align:center;margin-top:12px;line-height:1.5;">By continuing, you agree to Pinterest's <a href="#" style="color:var(--black);">Terms of Service</a> and acknowledge you've read our <a href="#" style="color:var(--black);">Privacy Policy</a>.</p>
+      <p style="text-align:center;margin-top:12px;font-size:14px;">Already a member? <a href="#" onclick="document.getElementById('onboarding-modal').classList.remove('active'); openLogin(); return false;" style="font-weight:700;color:var(--black);">Log in</a></p>
+      <p style="text-align:center;font-size:14px;">Are you a business? <a href="#" style="font-weight:700;color:var(--black);">Get started here!</a></p>
+    </div>
+
+    <!-- Step 2: Name -->
+    <div id="ob-name" style="display:none;">
+      <div style="height:6px;background:var(--light-gray);border-radius:3px;margin-bottom:32px;">
+        <div style="width:40%;height:100%;background:var(--red);border-radius:3px;"></div>
+      </div>
+      <div class="onboarding-title" style="font-size:28px;">Nice to meet you!<br>What's your name?</div>
+      <div class="onboarding-subtitle">Your answers to the next few questions will help us find the right ideas for you</div>
+      <div class="form-group">
+        <label class="form-label">Name</label>
+        <input type="text" class="form-input" id="name-input" placeholder="Name" value="">
+      </div>
+      <p style="font-size:13px;color:var(--gray);margin-bottom:20px;" id="ob-email-display"></p>
+      <button class="btn-red" style="width:100%;font-size:16px;" onclick="if(document.getElementById('name-input').value){state.currentUser.displayName=document.getElementById('name-input').value;nextOnboarding();}else{alert('Please enter your name.')}">Continue</button>
+      <p style="text-align:center;margin-top:16px;font-size:14px;">Already have a Pinterest account? <a href="#" onclick="document.getElementById('onboarding-modal').classList.remove('active'); openLogin(); return false;" style="font-weight:700;color:var(--black);">Log in instead</a></p>
+    </div>
+
+    <!-- Step 3: Gender -->
+    <div id="ob-gender" style="display:none;">
+      <div style="height:6px;background:var(--light-gray);border-radius:3px;margin-bottom:32px;">
+        <div style="width:60%;height:100%;background:var(--red);border-radius:3px;"></div>
+      </div>
+      <div class="onboarding-title" style="font-size:28px;">How do you identify?</div>
+      <p style="font-size:14px;color:var(--gray);margin-bottom:24px;">This information will always be private</p>
+      <button class="gender-btn" onclick="selectGender(this)">Female</button>
+      <button class="gender-btn" onclick="selectGender(this)">Male</button>
+      <button class="gender-btn" onclick="selectGender(this)">Other</button>
+    </div>
+
+    <!-- Step 4: Location -->
+    <div id="ob-location" style="display:none;">
+      <div style="height:6px;background:var(--light-gray);border-radius:3px;margin-bottom:32px;">
+        <div style="width:80%;height:100%;background:var(--red);border-radius:3px;"></div>
+      </div>
+      <div class="onboarding-title" style="font-size:24px;">Where do you live, and what language do you speak?</div>
+      <p style="font-size:14px;color:var(--gray);margin-bottom:24px;">This information will always be private</p>
+      <div class="form-group">
+        <label class="form-label">Country</label>
+        <select class="form-input" id="country-select">
+          <option>India (भारत)</option>
+          <option>United States</option>
+          <option>United Kingdom</option>
+          <option>Canada</option>
+          <option>Australia</option>
+          <option>Germany</option>
+          <option>France</option>
+          <option>Japan</option>
+          <option>Brazil</option>
+          <option>Mexico</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Language</label>
+        <select class="form-input" id="language-select">
+          <option>English (US)</option>
+          <option>Hindi</option>
+          <option>Spanish</option>
+          <option>French</option>
+          <option>German</option>
+          <option>Portuguese</option>
+          <option>Japanese</option>
+          <option>Arabic</option>
+          <option>Korean</option>
+        </select>
+      </div>
+      <button class="btn-red" style="width:100%;font-size:16px;" onclick="nextOnboarding()">Continue</button>
+    </div>
+
+    <!-- Step 5: Interests -->
+    <div id="ob-interests" style="display:none;">
+      <div style="height:6px;background:var(--light-gray);border-radius:3px;margin-bottom:20px;">
+        <div style="width:100%;height:100%;background:var(--red);border-radius:3px;"></div>
+      </div>
+      <div class="onboarding-title" style="font-size:24px;margin-bottom:16px;">What are you in the mood to do?</div>
+      <div id="interest-count" class="interest-count">Pick 3 or more to continue</div>
+      <div class="interest-grid" id="interest-grid"></div>
+      <button class="btn-gray" id="interests-continue" style="width:100%;font-size:16px;" onclick="finishOnboarding()" disabled>Done</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== MAIN APP ===================== -->
+<div id="app-page" style="display:none;">
+  <div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar">
+      <!-- Logo -->
+      <div class="sidebar-logo" onclick="navigateTo('home')">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 0 1 .083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+      </div>
+
+      <button class="sidebar-btn active" id="nav-home" title="Home" onclick="navigateTo('home')">🏠</button>
+      <button class="sidebar-btn" id="nav-explore" title="Explore" onclick="navigateTo('today')">🧭</button>
+      <button class="sidebar-btn" id="nav-boards" title="Saved" onclick="navigateTo('profile')">⊞</button>
+      <button class="sidebar-btn" id="nav-create" title="Create" onclick="togglePanel('panel-create')">➕</button>
+      <button class="sidebar-btn" id="nav-notif" title="Notifications" onclick="togglePanel('panel-notifications')">🔔</button>
+      <button class="sidebar-btn" id="nav-msg" title="Messages" onclick="togglePanel('panel-messages')">💬</button>
+
+      <div class="sidebar-bottom">
+        <button class="sidebar-btn" id="nav-settings" title="Settings" onclick="togglePanel('panel-settings')">⚙️</button>
+      </div>
+    </nav>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="search-wrapper">
+        <input type="text" class="search-bar" placeholder="Search" id="main-search">
+      </div>
+      <div class="topbar-right">
+        <button class="mic-btn" title="Voice search">🎤</button>
+        <div style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <div class="user-avatar" id="user-initials">K</div>
+          <span class="dropdown-arrow">▾</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- HOME PAGE -->
+      <div class="page active" id="page-home">
+        <div class="pin-grid" id="pin-feed"></div>
+        <div class="section-title">Explore featured boards</div>
+        <div class="featured-scroll" id="featured-scroll"></div>
+        <div class="section-title">Ideas you might like</div>
+        <div class="pin-grid" id="pin-feed-2" style="padding-top:0;"></div>
+      </div>
+
+      <!-- TODAY PAGE -->
+      <div class="page" id="page-today">
+        <div class="today-page">
+          <div class="today-date" id="today-date-display">March 17, 2026</div>
+          <div class="today-title">Stay Inspired</div>
+          <div class="today-grid" id="today-grid"></div>
+        </div>
+      </div>
+
+      <!-- PROFILE/BOARDS PAGE -->
+      <div class="page" id="page-profile" style="position:relative;">
+        <div class="profile-page">
+          <div class="profile-header">
+            <div class="profile-avatar-lg" id="profile-avatar">K</div>
+            <div>
+              <div class="profile-name" id="profile-name-display">KONDA SONITH</div>
+              <div class="profile-meta">0 following</div>
+            </div>
+            <button class="btn-gray share-profile-btn">Share profile</button>
+          </div>
+
+          <div class="profile-tabs">
+            <button class="profile-tab active" onclick="switchTab(this,'pins-tab')">Pins</button>
+            <button class="profile-tab" onclick="switchTab(this,'boards-tab')">Boards</button>
+            <button class="profile-tab" onclick="switchTab(this,'collages-tab')">Collages</button>
+          </div>
+
+          <button class="btn-red" style="position:absolute;right:40px;top:20px;" onclick="togglePanel('panel-create')">Create</button>
+
+          <div id="pins-tab">
+            <div class="empty-state">
+              <div class="empty-state-img">📌</div>
+              <div class="empty-state-title">Save your first Pin</div>
+              <div class="empty-state-text">Tap the Save button whenever you see something you love. Your saves will appear here.</div>
+              <button class="btn-red" onclick="navigateTo('home')">Browse ideas</button>
+            </div>
+          </div>
+
+          <div id="boards-tab" style="display:none;">
+            <div class="empty-state">
+              <div class="empty-state-img" style="font-size:60px;">🗂️</div>
+              <div class="empty-state-title">Organize your ideas</div>
+              <div class="empty-state-text">Pins are sparks of inspiration. Boards are where they live. Create boards to organize your Pins your way.</div>
+              <button class="btn-red" onclick="togglePanel('panel-create')">Create a board</button>
+            </div>
+          </div>
+
+          <div id="collages-tab" style="display:none;">
+            <div class="empty-state">
+              <div class="empty-state-img" style="font-size:60px;">✂️</div>
+              <div class="empty-state-title">Mix ideas into a collage</div>
+              <div class="empty-state-text">Build your vision by combining multiple images and ideas into one unique creation.</div>
+              <button class="btn-red" onclick="togglePanel('panel-create')">Create a collage</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- SIDE PANELS -->
+
+  <!-- Create Panel -->
+  <div class="side-panel" id="panel-create">
+    <div class="side-panel-header">
+      <div class="side-panel-title">Create</div>
+      <button class="side-panel-close" onclick="closePanel('panel-create')">✕</button>
+    </div>
+    <div class="panel-item" onclick="alert('Pin creation coming soon!')">
+      <div class="panel-item-icon">📌</div>
+      <div class="panel-item-text">
+        <h4>Pin</h4>
+        <p>Post your photos or videos and add links, stickers, effects and more</p>
+      </div>
+    </div>
+    <div class="panel-item" onclick="alert('Board creation coming soon!')">
+      <div class="panel-item-icon">⊞</div>
+      <div class="panel-item-text">
+        <h4>Board</h4>
+        <p>Organize a collection of your favorite Pins by creating a board</p>
+      </div>
+    </div>
+    <div class="panel-item" onclick="alert('Collage creation coming soon!')">
+      <div class="panel-item-icon">✂️</div>
+      <div class="panel-item-text">
+        <h4>Collage</h4>
+        <p>Mix and match ideas to build your vision and create something new</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications Panel -->
+  <div class="side-panel" id="panel-notifications">
+    <div class="side-panel-header">
+      <div class="side-panel-title">Updates</div>
+      <button class="side-panel-close" onclick="closePanel('panel-notifications')">✕</button>
+    </div>
+    <div class="notification-empty" style="text-align:center; padding: 40px 20px;">
+      <div style="font-size:64px; margin-bottom:16px;">🕶️</div>
+      <h3 style="font-family: var(--font-display); font-size:18px; font-weight:700; margin-bottom:8px;">Updates are on their way</h3>
+      <p style="font-size:14px;color:var(--gray);line-height:1.5;margin-bottom:20px;">Use updates to see activity on your Pins and boards and get tips on topics to explore. They'll be here soon.</p>
+      <button class="btn-gray" onclick="navigateTo('home'); closePanel('panel-notifications')">Browse home feed</button>
+    </div>
+  </div>
+
+  <!-- Messages Panel -->
+  <div class="side-panel" id="panel-messages">
+    <div class="side-panel-header">
+      <div class="side-panel-title">Messages</div>
+      <button class="side-panel-close" onclick="closePanel('panel-messages')">✕</button>
+    </div>
+    <button class="new-msg-btn" onclick="alert('Messaging coming soon!')">
+      <div class="new-msg-icon">✏️</div>
+      <span>New message</span>
+    </button>
+    <div class="panel-item" onclick="alert('Invite feature coming soon!')">
+      <div class="panel-item-icon" style="background: #e8e8e8;">👥</div>
+      <div class="panel-item-text">
+        <h4>Invite your friends</h4>
+        <p>Connect to start chatting</p>
+      </div>
+    </div>
+    <div style="text-align:center;padding:40px 20px;">
+      <div style="font-size:64px;margin-bottom:16px;">✉️</div>
+      <p style="font-size:14px;color:var(--gray);line-height:1.5;">Updates show activity on your Pins and boards and give you tips on topics to explore. They'll be here soon.</p>
+    </div>
+  </div>
+
+  <!-- Settings Panel -->
+  <div class="side-panel" id="panel-settings">
+    <div class="side-panel-header">
+      <div class="side-panel-title">Settings & Support</div>
+      <button class="side-panel-close" onclick="closePanel('panel-settings')">✕</button>
+    </div>
+    <div class="settings-section">
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Settings</a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Refine your recommendations</a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Link to Pinterest</a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Reports and violations center</a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Install the Windows app</a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Be a beta tester <span class="ext-icon">↗</span></a>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title">Support</div>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Help center <span class="ext-icon">↗</span></a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Create widget <span class="ext-icon">↗</span></a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Removals <span class="ext-icon">↗</span></a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Personalized Ads <span class="ext-icon">↗</span></a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Your privacy rights</a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Privacy policy <span class="ext-icon">↗</span></a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Terms of service <span class="ext-icon">↗</span></a>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-title">Resources</div>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Advertise on Pinterest</a>
+      <a href="#" class="settings-link" onclick="closePanel('panel-settings'); return false;">Pinterest for Business</a>
+    </div>
+    <div style="padding-top:20px;border-top:1px solid #eee;">
+      <button class="btn-outline" style="width:100%;" onclick="logoutUser()">Log out</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/app.js"></script>
+<script>
+  // Google login stubs
+  function handleGoogleLogin() {
+    state.currentUser = { email: 'user@gmail.com', name: 'Google User' };
+    closeLogin();
+    startOnboarding();
+  }
+  function handleGoogleSignup() {
+    state.currentUser = { email: 'user@gmail.com', name: 'Google User' };
+    closeSignup();
+    startOnboarding();
+  }
+
+  // Profile tab switching
+  function switchTab(btn, tabId) {
+    document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    ['pins-tab','boards-tab','collages-tab'].forEach(id => {
+      document.getElementById(id).style.display = id === tabId ? 'block' : 'none';
+    });
+  }
+
+  // Logout
+  function logoutUser() {
+    if (confirm('Log out of Pinterest?')) {
+      document.getElementById('app-page').style.display = 'none';
+      document.getElementById('landing-page').style.display = 'block';
+      closePanel('panel-settings');
+      state.currentUser = null;
+    }
+  }
+
+  // Pre-fill name field
+  document.getElementById('onboarding-modal').addEventListener('transitionend', () => {
+    if (state.currentUser) {
+      document.getElementById('name-input').value = state.currentUser.name || '';
+      document.getElementById('ob-email-display').textContent = state.currentUser.email || '';
+    }
+  });
+
+  // Second pin feed (same pins, different seeds for variety)
+  document.addEventListener('DOMContentLoaded', () => {
+    // Duplicate feed on load happens via launchApp → buildPinFeed
+  });
+
+  // Also populate the second feed after launch
+  const origLaunch = launchApp;
+  window.launchApp = function() {
+    origLaunch();
+    const grid2 = document.getElementById('pin-feed-2');
+    if (grid2) {
+      const extraPins = Array.from({length:12}, (_,i) => ({
+        id: i+21,
+        img: `https://picsum.photos/seed/extra${i+1}/300/${250 + (i%5)*60}`,
+        h: 250 + (i%5)*60
+      }));
+      grid2.innerHTML = extraPins.map(p => `
+        <div class="pin-card">
+          <img src="${p.img}" alt="Pin" loading="lazy" style="min-height:${p.h/3}px">
+          <div class="pin-card-overlay">
+            <div></div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span></span>
+              <div style="display:flex;gap:6px;align-items:center">
+                <button class="pin-action-btn">↗</button>
+                <button class="pin-action-btn">•••</button>
+                <button class="save-btn-overlay">Save</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+  };
+</script>
+</body>
+</html>
